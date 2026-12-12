@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="components.css?v=1">
+<link rel="stylesheet" href="tokens.css?v=2">
+<link rel="stylesheet" href="components.css?v=2">
 </head>
 <body>
 <!-- Phosphor Icons (duotone), MIT lisansı: phosphoricons.com -->
@@ -112,6 +112,7 @@
         <button id="shareCodeBtn" class="btn btn--ghost"><svg class="i" aria-hidden="true"><use href="#i-share-fat"/></svg>Kodu gönder</button>
         <button id="startedNext" class="btn">Devam</button>
       </div>
+      <button class="link" data-join-instead>Kod onda mı? Onun kodunu ben gireyim</button>
     </div>
   </section>
 
@@ -159,7 +160,10 @@
         <div><dt>Sevgilin</dt><dd id="setThem">—</dd></div>
         <div><dt>Eşleşme kodu</dt><dd id="setCode">—</dd></div>
       </dl>
-      <button id="setShare" class="btn btn--ghost hide"><svg class="i" aria-hidden="true"><use href="#i-share-fat"/></svg>Kodu yeniden gönder</button>
+      <div id="setPending" class="stack stack--tight hide">
+        <button id="setShare" class="btn btn--ghost"><svg class="i" aria-hidden="true"><use href="#i-share-fat"/></svg>Kodu yeniden gönder</button>
+        <button class="btn btn--ghost" data-join-instead>Onun kodunu gir</button>
+      </div>
     </div>
     <div class="card stack">
       <div class="stack stack--tight">
@@ -188,7 +192,16 @@
     </header>
 
     <button id="pushHint" class="banner hide"><svg class="i" aria-hidden="true"><use href="#i-bell-slash"/></svg><span>Bildirimler kapalı. Açmak için dokun.</span></button>
-    <div id="pendingNote" class="banner banner--quiet hide"><svg class="i" aria-hidden="true"><use href="#i-hourglass-medium"/></svg><span id="pendingText">Sevgilin henüz bağlanmadı.</span></div>
+    <div id="pendingNote" class="card stack hide">
+      <div class="stack stack--tight">
+        <h2 class="t-heading">Sevgilin henüz bağlanmadı</h2>
+        <p id="pendingText" class="t-soft">—</p>
+      </div>
+      <div class="btn-row">
+        <button id="pendingShare" class="btn btn--sm"><svg class="i" aria-hidden="true"><use href="#i-share-fat"/></svg>Kodu gönder</button>
+        <button class="btn btn--sm btn--ghost" data-join-instead>Onun kodunu gir</button>
+      </div>
+    </div>
 
     <!-- GÜNÜN SORUSU -->
     <div id="tab-q" class="tabpane">
@@ -347,8 +360,8 @@
 
 <div id="status" class="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=1"></script>
-<script src="store.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="store.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

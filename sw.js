@@ -1,7 +1,7 @@
 // Uygulama kabuğunu önbellekte tutar; ntfy.sh'ten gelen Web Push'u çözüp bildirim gösterir.
-importScripts("data.js?v=1", "store.js?v=1");
-const CACHE = "fisilti-v1";
-const SHELL = ["./", "index.html", "tokens.css?v=1", "components.css?v=1", "data.js?v=1", "store.js?v=1", "app.js?v=1", "manifest.webmanifest", "icons/touch-180.png", "icons/app-192.png"];
+importScripts("data.js?v=2", "store.js?v=2");
+const CACHE = "fisilti-v2";
+const SHELL = ["./", "index.html", "tokens.css?v=2", "components.css?v=2", "data.js?v=2", "store.js?v=2", "app.js?v=2", "manifest.webmanifest", "icons/touch-180.png", "icons/app-192.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)

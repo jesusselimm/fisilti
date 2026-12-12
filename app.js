@@ -109,6 +109,18 @@ async function joinPair() {
     $("joinGo").disabled = false; $("joinGo").textContent = "Eşleş";
   }
 }
+// İkisi de "Eşleşme başlat"a bastıysa: bekleyen kendi kodundan vazgeçip karşı tarafın kodunu girer.
+// Henüz kimse bağlanmadığı için silinecek cevap ya da kupon yoktur.
+async function joinInstead() {
+  if (cfg.code && !cfg.pending) return;
+  const name = cfg.nameA || $("myName").value.trim();
+  cfg = {}; key = null;
+  await Promise.all(["cfg", "key", "priv"].map(k => metaSet(k, null))).catch(() => {});
+  $("myName").value = name;
+  if (!name) return show("welcome");
+  $("codeInput").value = ""; $("codeError").classList.add("hide");
+  show("joining"); $("codeInput").focus();
+}
 function afterPair() {
   if (pushSupported() && Notification.permission !== "granted") {
     $("notifyText").textContent = `İzin ver ki ${nameOf(them())} cevapladığında ya da sana kupon verdiğinde haber gelsin.`;
@@ -124,7 +136,7 @@ function fillSettings() {
   $("setMe").textContent = nameOf(me());
   $("setThem").textContent = cfg.pending ? "Henüz bağlanmadı" : nameOf(them());
   $("setCode").textContent = fmtPair(cfg.pair);
-  $("setShare").classList.toggle("hide", !cfg.pending);
+  $("setPending").classList.toggle("hide", !cfg.pending);
   updPushUI();
 }
 async function resetPair() {
@@ -308,7 +320,7 @@ async function refresh() {
 /* ---------- çizim ---------- */
 function render() {
   $("pendingNote").classList.toggle("hide", !cfg.pending);
-  if (cfg.pending) $("pendingText").textContent = `Sevgilin henüz bağlanmadı. Eşleşme kodun: ${fmtPair(cfg.pair)}`;
+  if (cfg.pending) $("pendingText").textContent = `Eşleşme kodun ${fmtPair(cfg.pair)}. Bunu ona gönder; o da başlattıysa sen onun kodunu gir.`;
   renderQuestion();
   renderScore();
   renderLevel();
@@ -657,6 +669,8 @@ $("codeInput").addEventListener("input", e => {
 $("codeInput").addEventListener("keydown", e => { if (e.key === "Enter") joinPair(); });
 $("shareCodeBtn").addEventListener("click", shareCode);
 $("setShare").addEventListener("click", shareCode);
+$("pendingShare").addEventListener("click", shareCode);
+document.querySelectorAll("[data-join-instead]").forEach(b => b.addEventListener("click", joinInstead));
 $("startedNext").addEventListener("click", afterPair);
 $("notifyGo").addEventListener("click", async () => { await enablePush(false); show("main"); });
 $("notifySkip").addEventListener("click", () => show("main"));

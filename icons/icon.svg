@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="w" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#d9566e"/><stop offset=".55" stop-color="#a82640"/><stop offset="1" stop-color="#74172a"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2442"/><stop offset="1" stop-color="#17111f"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- zarf -->
+  <rect x="86" y="146" width="340" height="230" rx="22" fill="#f7efe3"/>
+  <path d="M86 168 L256 290 L426 168" fill="none" stroke="#e2d1b9" stroke-width="14" stroke-linejoin="round"/>
+  <!-- balmumu mühür -->
+  <path d="M256 196c22-6 38 8 56 10s30 18 30 40-12 30-10 52-20 34-42 36-32 14-52 6-36-8-46-26-28-26-24-48 4-36 20-48 30-12 46-20 6-0 22-2z" fill="#74172a" transform="translate(0 6)"/>
+  <path d="M256 196c22-6 38 8 56 10s30 18 30 40-12 30-10 52-20 34-42 36-32 14-52 6-36-8-46-26-28-26-24-48 4-36 20-48 30-12 46-20 6-0 22-2z" fill="url(#w)"/>
+  <circle cx="256" cy="266" r="56" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="5"/>
+  <path d="M256 300c-30-20-46-36-46-54 0-14 11-24 24-24 9 0 17 5 22 13 5-8 13-13 22-13 13 0 24 10 24 24 0 18-16 34-46 54z" fill="#74172a" fill-opacity=".55"/>
+</svg>

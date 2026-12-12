@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Fısıltı Tasarım Sistemi · token'lar
+   Metafor: gece yazılan mektup. Kâğıt, mürekkep, balmumu mühür, bilet koçanı.
+   Katmanlar: 1) ham palet  2) anlamsal token  3) bileşenler (components.css)
+   Bileşenler yalnız anlamsal token kullanır.
+   ========================================================================== */
+
+:root {
+  /* 1 · HAM PALET ---------------------------------------------------------- */
+  --ink-950: #17111f;
+  --ink-900: #211829;
+  --ink-850: #2a2033;
+  --ink-800: #352a40;
+  --ink-600: #5c4d6b;
+  --ink-400: #8f7fa0;
+  --ink-300: #b9abc7;
+  --paper-50:  #fffaf2;
+  --paper-100: #f7efe3;
+  --paper-200: #efe3d2;
+  --paper-300: #e2d1b9;
+  --paper-500: #a8916f;
+  --wax-800: #74172a;
+  --wax-700: #8e1d32;
+  --wax-600: #a82640;
+  --wax-500: #c23a54;
+  --wax-300: #e9a2b0;
+  --wax-100: #f9e1e5;
+  --rose-500: #d06d86;
+  --rose-100: #f8dde3;
+  --ember-500: #d0742c;
+  --ember-100: #f7e0cc;
+  --sage-600: #4f7d5c;
+  --sage-100: #dcebdf;
+  --gold-500: #b48a3e;
+
+  /* 2 · ANLAMSAL TOKEN (açık tema: kâğıt) ---------------------------------- */
+  --bg:            var(--paper-100);
+  --surface:       var(--paper-50);
+  --surface-sunk:  var(--paper-200);
+  --surface-raised: var(--paper-50);       /* seçili segment */
+  --border:        rgba(33, 24, 41, .10);
+  --text:          var(--ink-900);
+  --text-soft:     var(--ink-600);
+  --text-faint:    var(--ink-400);
+  --strong:        var(--ink-900);           /* birincil buton, seçili sekme */
+  --on-strong:     var(--paper-50);
+  --wax:           var(--wax-600);           /* mühür, gizli, tansiyon */
+  --wax-deep:      var(--wax-800);
+  --wax-soft:      var(--wax-100);
+  --on-wax:        var(--paper-50);
+  --ok:            var(--sage-600);
+  --ok-soft:       var(--sage-100);
+  --danger:        var(--wax-700);
+  --lv1:           var(--rose-500);
+  --lv1-soft:      var(--rose-100);
+  --lv2:           var(--ember-500);
+  --lv2-soft:      var(--ember-100);
+  --lv3:           var(--wax-600);
+  --lv3-soft:      var(--wax-100);
+  --foil:          var(--gold-500);           /* kupon koçanı yaldızı */
+  --focus:         var(--wax-600);
+  --shadow:        0 1px 0 rgba(33, 24, 41, .06), 0 10px 24px -14px rgba(33, 24, 41, .35);
+  --shadow-lift:   0 1px 0 rgba(33, 24, 41, .06), 0 16px 32px -14px rgba(33, 24, 41, .45);
+  --scrim:         rgba(23, 17, 31, .45);
+  --icon-tone:     currentColor;
+  --icon-tone-opacity: .22;
+
+  /* Yazı */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
+
+  /* Boşluk: 4pt ızgara */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  /* Yerleşim */
+  --side: 16px;       /* ekran yan boşluğu */
+  --gap: 16px;        /* bloklar arası */
+  --pad: 20px;        /* blok iç boşluğu */
+  --control: 48px;    /* kontrol yüksekliği */
+  --r-block: 20px;    /* dış bloklar */
+  --r-inner: 12px;    /* iç öğeler */
+  --r-full: 999px;
+  --tabbar: 64px;
+
+  /* Hareket */
+  --fast: 140ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: light dark;
+}
+
+/* Koyu tema: gece mürekkebi */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:            var(--ink-950);
+    --surface:       var(--ink-900);
+    --surface-sunk:  var(--ink-850);
+    --surface-raised: var(--ink-800);
+    --border:        rgba(247, 239, 227, .09);
+    --text:          var(--paper-100);
+    --text-soft:     var(--ink-300);
+    --text-faint:    var(--ink-400);
+    --strong:        var(--paper-100);
+    --on-strong:     var(--ink-950);
+    --wax:           var(--wax-500);
+    --wax-deep:      var(--wax-700);
+    --wax-soft:      rgba(194, 58, 84, .16);
+    --ok:            #8cc39a;
+    --ok-soft:       rgba(140, 195, 154, .14);
+    --danger:        var(--wax-300);
+    --lv1:           #e48ba1;
+    --lv1-soft:      rgba(228, 139, 161, .15);
+    --lv2:           #e79a5a;
+    --lv2-soft:      rgba(231, 154, 90, .15);
+    --lv3:           #ef6f86;
+    --lv3-soft:      rgba(239, 111, 134, .15);
+    --foil:          #d4b06a;
+    --focus:         var(--wax-300);
+    --shadow:        0 1px 0 rgba(0, 0, 0, .25), 0 12px 28px -16px rgba(0, 0, 0, .8);
+    --shadow-lift:   0 1px 0 rgba(0, 0, 0, .25), 0 18px 36px -16px rgba(0, 0, 0, .9);
+    --scrim:         rgba(0, 0, 0, .55);
+  }
+}
